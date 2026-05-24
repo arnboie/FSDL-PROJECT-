@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Live OS Analytics</title>
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+      /* =====================================
+GLOBAL
+===================================== */
+
+      body {
+        background: #050816;
+        color: white;
+        font-family: "Segoe UI", sans-serif;
+        overflow-x: hidden;
+      }
+
+      /* Sidebar */
+
+      .sidebar {
+        width: 260px;
+        height: 100vh;
+        position: fixed;
+        background: rgba(255, 255, 255, 0.05);
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(16px);
+        padding: 25px;
+      }
+
+      .logo {
+        font-size: 2.5rem;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 10px;
+
+        background: linear-gradient(to right, #60a5fa, #c084fc);
+
+        background-clip: text;
+        -webkit-background-clip: text;
+
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .nav-link {
+        color: #cbd5e1;
+        margin-bottom: 12px;
+        border-radius: 14px;
+        padding: 14px;
+        transition: 0.3s;
+      }
+
+      .nav-link:hover {
+        background: rgba(59, 130, 246, 0.2);
+        transform: translateX(5px);
+        color: white;
+      }
+
+      /* Main */
+
+      .main {
+        margin-left: 260px;
+        padding: 30px;
+      }
+
+      /* Cards */
+
+      .glass-card {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 24px;
+        padding: 24px;
+        backdrop-filter: blur(18px);
+        transition: 0.3s;
+        height: 100%;
+      }
+
+      .glass-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(59, 130, 246, 0.2);
+      }
+
+      .stat-number {
+        font-size: 2rem;
+        font-weight: 700;
+      }
+
+      /* Progress */
+
+      .progress {
+        height: 12px;
+        border-radius: 30px;
+        background: #111827;
+      }
+
+      .progress-bar {
+        background: linear-gradient(to right, #3b82f6, #8b5cf6);
+      }
+
+      /* Heatmap */
+
+      .heatmap {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 10px;
+      }
+
+      .heat {
+        height: 50px;
+        border-radius: 12px;
+        background: #111827;
+      }
+
+      .level1 {
+        background: #1e3a8a;
+      }
+      .level2 {
+        background: #2563eb;
+      }
+      .level3 {
+        background: #3b82f6;
+      }
+      .level4 {
+        background: #60a5fa;
+      }
+
+      /* Responsive */
+
+      @media (max-width: 992px) {
+        .sidebar {
+          width: 100%;
+          height: auto;
+          position: relative;
+        }
+
+        .main {
+          margin-left: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+      <div class="logo">Live OS</div>
+
+      <nav class="nav flex-column">
+        <a href="dashboard.html" class="nav-link">
+          <i class="bi bi-grid"></i> Dashboard
+        </a>
+
+        <a href="analytics.html" class="nav-link">
+          <i class="bi bi-graph-up"></i> Analytics
+        </a>
+
+        <a href="journal.html" class="nav-link">
+          <i class="bi bi-journal-text"></i> Journal
+        </a>
+
+        <a href="settings.html" class="nav-link">
+          <i class="bi bi-gear"></i> Settings
+        </a>
+      </nav>
+    </div>
+
+    <!-- Main -->
+
+    <div class="main">
+      <div class="mb-5">
+        <h1>Analytics Command Center</h1>
+
+        <p class="text-secondary">
+          Deep insights into your productivity system.
+        </p>
+      </div>
+
+      <!-- Stats -->
+
+      <div class="row g-4 mb-4">
+        <div class="col-lg-3">
+          <div class="glass-card">
+            <h6>Focus Time</h6>
+            <div class="stat-number">42h</div>
+            <div class="progress mt-3">
+              <div class="progress-bar" style="width: 84%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3">
+          <div class="glass-card">
+            <h6>Sleep Quality</h6>
+            <div class="stat-number">91%</div>
+            <div class="progress mt-3">
+              <div class="progress-bar" style="width: 91%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3">
+          <div class="glass-card">
+            <h6>Hydration</h6>
+            <div class="stat-number">3.2L</div>
+            <div class="progress mt-3">
+              <div class="progress-bar" style="width: 76%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3">
+          <div class="glass-card">
+            <h6>Weekly Score</h6>
+            <div class="stat-number">88%</div>
+            <div class="progress mt-3">
+              <div class="progress-bar" style="width: 88%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts -->
+
+      <div class="row g-4">
+        <!-- Productivity Chart -->
+
+        <div class="col-lg-6">
+          <div class="glass-card">
+            <h5 class="mb-4">Weekly Productivity</h5>
+
+            <canvas id="productivityChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Sleep Chart -->
+
+        <div class="col-lg-6">
+          <div class="glass-card">
+            <h5 class="mb-4">Sleep Analysis</h5>
+
+            <canvas id="sleepChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Focus -->
+
+        <div class="col-lg-6">
+          <div class="glass-card">
+            <h5 class="mb-4">Focus Sessions</h5>
+
+            <canvas id="focusChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Work Hours -->
+
+        <div class="col-lg-6">
+          <div class="glass-card">
+            <h5 class="mb-4">Work Hours</h5>
+
+            <canvas id="workChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Heatmap -->
+
+      <div class="glass-card mt-4">
+        <h5 class="mb-4">Productivity Heatmap</h5>
+
+        <div class="heatmap">
+          <div class="heat level1"></div>
+          <div class="heat level2"></div>
+          <div class="heat level3"></div>
+          <div class="heat level4"></div>
+          <div class="heat level2"></div>
+          <div class="heat level1"></div>
+          <div class="heat level4"></div>
+
+          <div class="heat level3"></div>
+          <div class="heat level4"></div>
+          <div class="heat level2"></div>
+          <div class="heat level1"></div>
+          <div class="heat level4"></div>
+          <div class="heat level3"></div>
+          <div class="heat level2"></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      /* =====================================
+AUTH CHECK
+===================================== */
+
+      if (localStorage.getItem("liveos_loggedin") !== "true") {
+        window.location.href = "index.html";
+      }
+
+      /* =====================================
+COMMON CHART CONFIG
+===================================== */
+
+      const commonOptions = {
+        responsive: true,
+
+        plugins: {
+          legend: {
+            labels: {
+              color: "white",
+            },
+          },
+        },
+
+        scales: {
+          x: {
+            ticks: {
+              color: "#cbd5e1",
+            },
+            grid: {
+              color: "rgba(255,255,255,0.05)",
+            },
+          },
+          y: {
+            ticks: {
+              color: "#cbd5e1",
+            },
+            grid: {
+              color: "rgba(255,255,255,0.05)",
+            },
+          },
+        },
+      };
+
+      /* =====================================
+PRODUCTIVITY CHART
+===================================== */
+
+      new Chart(
+        document.getElementById("productivityChart"),
+
+        {
+          type: "line",
+
+          data: {
+            labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+
+            datasets: [
+              {
+                label: "Productivity",
+
+                data: [72, 78, 84, 80, 92, 75, 88],
+
+                borderColor: "#3b82f6",
+
+                backgroundColor: "rgba(59,130,246,0.2)",
+
+                tension: 0.4,
+
+                fill: true,
+              },
+            ],
+          },
+
+          options: commonOptions,
+        },
+      );
+
+      /* =====================================
+SLEEP CHART
+===================================== */
+
+      new Chart(
+        document.getElementById("sleepChart"),
+
+        {
+          type: "bar",
+
+          data: {
+            labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+
+            datasets: [
+              {
+                label: "Hours Slept",
+
+                data: [7, 8, 6, 7.5, 8, 9, 7],
+
+                backgroundColor: "#8b5cf6",
+              },
+            ],
+          },
+
+          options: commonOptions,
+        },
+      );
+
+      /* =====================================
+FOCUS CHART
+===================================== */
+
+      new Chart(
+        document.getElementById("focusChart"),
+
+        {
+          type: "radar",
+
+          data: {
+            labels: ["Deep Work", "Reading", "Coding", "Fitness", "Planning"],
+
+            datasets: [
+              {
+                label: "Focus Level",
+
+                data: [90, 78, 95, 85, 70],
+
+                backgroundColor: "rgba(59,130,246,0.3)",
+
+                borderColor: "#3b82f6",
+              },
+            ],
+          },
+
+          options: commonOptions,
+        },
+      );
+
+      /* =====================================
+WORK HOURS
+===================================== */
+
+      new Chart(
+        document.getElementById("workChart"),
+
+        {
+          type: "doughnut",
+
+          data: {
+            labels: ["Study", "Work", "Break", "Exercise"],
+
+            datasets: [
+              {
+                data: [40, 20, 15, 25],
+
+                backgroundColor: ["#3b82f6", "#8b5cf6", "#06b6d4", "#14b8a6"],
+              },
+            ],
+          },
+
+          options: {
+            plugins: {
+              legend: {
+                labels: {
+                  color: "white",
+                },
+              },
+            },
+          },
+        },
+      );
+    </script>
+  </body>
+</html>
